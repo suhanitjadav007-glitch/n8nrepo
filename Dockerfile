@@ -1,17 +1,20 @@
-# Use the official n8n Docker image
-FROM n8nio/n8n
+# Use a Node.js base image
+FROM node:18
 
-# Set the working directory
-WORKDIR /home/node/.n8n
+# Set working directory
+WORKDIR /app
 
-# Expose Render’s port
+# Install n8n globally
+RUN npm install -g n8n
+
+# Expose Render's default port
 EXPOSE 10000
 
-# Set required environment variables
+# Set environment variables
 ENV N8N_PORT=10000
 ENV N8N_HOST=0.0.0.0
 ENV NODE_ENV=production
 ENV N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=false
 
-# Command to start n8n
-CMD ["n8n"]
+# Start n8n
+CMD ["n8n", "start"]
